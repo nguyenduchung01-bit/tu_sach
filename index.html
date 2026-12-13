@@ -3,75 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tủ sách Người Mang Chữ</title>
-<meta name="description" content="Mua sách trong các video review sách của Người Mang Chữ: tìm theo tên video hoặc tên sách, bấm nút Shopee để mua.">
+<title>Tủ sách nhỏ của Người Mang Chữ</title>
+<meta name="description" content="Sách trong các video review của Người Mang Chữ: tìm theo tên video, xem lại video trên YouTube, bấm Mua sách để mua trên Shopee.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Nunito:wght@800;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10172a);--ink:light-dark(#18213a,#eef1f7);--soft:light-dark(#5b6478,#a9b1c4);--card:light-dark(#f4f6fa,#1a2440);--top:#1b2a4a;--acc:#ee4d2d}
+:root{--bg:#fffdf8;--ink:#2b2a33;--soft:#6e6a75;--acc:#ee4d2d;--line:#efe9dd}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--top);color:#fff;padding:28px 16px 22px}
-.wrap{max-width:1100px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
-h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:0;font-weight:800}
-header p{margin:10px 0 18px;color:#d7deee;max-width:640px}
-input{width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:12px;border:0;outline:3px solid transparent;color:#18213a;background:#fff}
-input:focus{outline-color:var(--acc)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;max-width:1132px;margin:0 auto}
-.chips button{flex:none;font:inherit;font-size:15px;padding:9px 14px;min-height:44px;border-radius:999px;border:1px solid light-dark(#cfd5e2,#34405f);background:transparent;color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-main{padding:12px 16px 40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
-.item{display:flex;gap:14px;background:var(--card);border-radius:14px;padding:12px;scroll-margin-top:16px}
-.item.hl{outline:3px solid var(--acc)}
-.item img{width:84px;height:150px;object-fit:cover;border-radius:8px;flex:none;background:#ccc}
-.meta{display:flex;flex-direction:column;gap:4px;flex:1}
-.muc{font-size:13px;color:var(--soft)}
-.vid{font-weight:800;font-size:17px;line-height:1.25}
-.bk{font-size:14px;color:var(--soft)}
-.buy{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header{text-align:center;padding:30px 0 8px}
+.hi{font-size:44px;line-height:1}
+h1{font-family:Nunito,"Be Vietnam Pro",sans-serif;font-weight:900;font-size:clamp(26px,6.4vw,40px);line-height:1.15;margin:8px 0 4px}
+header p{margin:0 0 18px;color:var(--soft)}
+.search{position:relative;max-width:560px;margin:0 auto}
+.search span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:18px}
+input{width:100%;font:inherit;font-size:17px;padding:14px 16px 14px 46px;border-radius:999px;border:2px solid transparent;background:#f1efe9;color:var(--ink);outline:none}
+input:focus{border-color:var(--acc);background:#fff}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 6px}
+@media(min-width:640px){.cats{grid-template-columns:repeat(6,1fr)}}
+.cats button{font:inherit;font-size:14px;font-weight:600;line-height:1.25;border:2px solid transparent;border-radius:18px;padding:12px 6px;min-height:76px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.cats button i{font-style:normal;font-size:24px}
+.cats button[aria-pressed=true]{border-color:var(--ink)}
+.cats button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.count{color:var(--soft);font-size:14px;margin:14px 2px 10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 0 var(--line);scroll-margin-top:16px}
+.card.hl{outline:3px solid var(--acc)}
+.cover{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#eee}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:8px;top:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.play{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
+.vid{font-weight:800;font-size:16px;line-height:1.3;color:var(--ink);text-decoration:none}
+a.vid:hover{text-decoration:underline}
+a.vid:focus-visible,.cover:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+.yt{display:block;font-size:12px;font-weight:600;color:#c4302b;margin-top:2px}
+.au{font-size:13px;color:var(--soft);line-height:1.35}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none}
+.buy:hover{filter:brightness(.95)}
 .buy:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.wait{margin-top:auto;font-size:14px;color:var(--soft)}
-.empty{color:var(--soft);padding:24px 0}
-footer{font-size:13px;color:var(--soft);padding:0 16px 32px;max-width:1132px;margin:0 auto}
+.wait{margin-top:auto;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#f1efe9;color:var(--soft);font-size:13px;text-align:center}
+.empty{color:var(--soft);padding:24px 0;text-align:center}
+footer{font-size:13px;color:var(--soft);text-align:center;padding:28px 16px 36px}
 </style>
 </head>
 <body>
-<header><div class="wrap">
- <div class="brand"><div class="logo"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M15 4C11 1 6 1 2 2v18c4-1 9-1 13 2 4-3 9-3 13-2V2c-4-1-9-1-13 2z" fill="#1b2a4a"/><path d="M15 4v18" stroke="#fff" stroke-width="1.5"/></svg></div><h1>Tủ sách Người Mang Chữ</h1></div>
- <p>Sách trong mọi video của kênh. Tìm tên video bạn vừa xem, rồi bấm nút cam để mua trên Shopee.</p>
- <label for="q" style="position:absolute;left:-9999px">Tìm sách</label>
- <input id="q" type="search" placeholder="Gõ tên video, ví dụ: Nhà giả kim" autocomplete="off">
-</div></header>
-<nav class="chips" id="chips" aria-label="Lọc theo mục"></nav>
-<main><div class="wrap"><div class="grid" id="list"></div><p class="empty" id="empty" hidden>Chưa thấy cuốn nào khớp. Bạn thử gõ ít chữ hơn nhé.</p></div></main>
-<footer>Người Mang Chữ nhận hoa hồng tiếp thị liên kết khi bạn mua qua link (giá không đổi với bạn). · Facebook, YouTube, TikTok: Người Mang Chữ</footer>
+<div class="wrap">
+<header>
+ <div class="hi" aria-hidden="true">📚</div>
+ <h1>Tủ sách nhỏ của Người Mang Chữ</h1>
+ <p>Mỗi video là một cuốn sách hay ✨</p>
+ <div class="search"><span aria-hidden="true">🔍</span><label for="q" style="position:absolute;left:-9999px">Tìm sách</label><input id="q" type="search" placeholder="Tìm tên video bạn vừa xem…" autocomplete="off"></div>
+</header>
+<nav class="cats" id="cats" aria-label="Lọc theo mục"></nav>
+<p class="count" id="count"></p>
+<main class="grid" id="list"></main>
+<p class="empty" id="empty" hidden>Chưa thấy cuốn nào khớp 🙈 Bạn thử gõ ít chữ hơn nhé.</p>
+</div>
+<footer>Bấm tên video để xem lại trên YouTube · Bấm “Mua sách” để mua trên Shopee.<br>Người Mang Chữ nhận hoa hồng tiếp thị liên kết khi bạn mua qua link (giá không đổi với bạn).</footer>
 <script>
 {
-const B=[{"slug": "gio-lanh-dau-mua", "video": "Gió lạnh đầu mùa", "book": "Gió Lạnh Đầu Mùa", "author": "Thạch Lam", "muc": "Sách cho con", "yt": "2026-12-12T19:00", "link": "https://s.shopee.vn/1BOeNGoqwh"}, {"slug": "hoang-tu-hanh-phuc", "video": "Hoàng tử Hạnh phúc", "book": "Chàng Hoàng Tử Hạnh Phúc", "author": "Oscar Wilde", "muc": "Sách cho con", "yt": "2026-12-12T20:00", "link": "https://s.shopee.vn/1gKuyBmwvq"}, {"slug": "nguoi-khong-lo-ich-ky", "video": "Người khổng lồ ích kỷ", "book": "Chàng Hoàng Tử Hạnh Phúc (có truyện Người khổng lồ ích kỷ)", "author": "Oscar Wilde", "muc": "Sách cho con", "yt": "2026-12-12T20:30", "link": "https://s.shopee.vn/1gKuyBmwvq"}, {"slug": "duoi-bong-hoang-lan", "video": "Dưới bóng hoàng lan", "book": "Tuyển Tập Thạch Lam", "author": "Thạch Lam", "muc": "Tuổi 17", "yt": "2026-12-13T15:00", "link": "https://s.shopee.vn/1W1UlsnaGn"}, {"slug": "co-hang-xen", "video": "Cô hàng xén", "book": "Tuyển Tập Thạch Lam", "author": "Thạch Lam", "muc": "Đời", "yt": "2026-12-13T15:10", "link": "https://s.shopee.vn/1W1UlsnaGn"}, {"slug": "nguoi-giau-nhat-babylon-1", "video": "Người giàu có nhất thành Babylon (tập 1)", "book": "Người Giàu Có Nhất Thành Babylon", "author": "George S. Clason", "muc": "Nghề", "yt": "2026-12-13T15:20", "link": "https://s.shopee.vn/1qeLAUmJat"}, {"slug": "di-tim-le-song", "video": "Đi tìm lẽ sống", "book": "Đi Tìm Lẽ Sống", "author": "Viktor Frankl", "muc": "Tri thức & tâm hồn", "yt": "2026-12-13T15:30", "link": "https://s.shopee.vn/AUwJURxjtq"}, {"slug": "hoa-sen-tren-tuyet", "video": "Hoa sen trên tuyết", "book": "Hoa Sen Trên Tuyết", "author": "Nguyên Phong", "muc": "Tri thức & tâm hồn", "yt": "2026-12-13T20:45", "link": "https://s.shopee.vn/AKctI8yNEp"}, {"slug": "nguoi-giau-nhat-babylon-2", "video": "Người giàu có nhất thành Babylon (tập 2)", "book": "Người Giàu Có Nhất Thành Babylon", "author": "George S. Clason", "muc": "Nghề", "yt": "2026-12-14T11:45", "link": "https://s.shopee.vn/1qeLAUmJat"}, {"slug": "tam-cam", "video": "Tấm Cám", "book": "Truyện Cổ Tích Việt Nam Đặc Sắc (Đinh Tị)", "author": "Cổ tích Việt Nam", "muc": "Sách cho con", "yt": "2026-12-14T18:45", "link": "https://s.shopee.vn/4B2G7Jn3Ty"}, {"slug": "chiec-la-cuoi-cung", "video": "Chiếc lá cuối cùng", "book": "Chiếc Lá Cuối Cùng Và Những Chuyện Khác", "author": "O. Henry", "muc": "Tuổi 17", "yt": "2026-12-14T20:45", "link": "https://s.shopee.vn/4Vf6Vvlmo0"}, {"slug": "nguoi-giau-nhat-babylon-3", "video": "Người giàu có nhất thành Babylon (tập 3)", "book": "Người Giàu Có Nhất Thành Babylon", "author": "George S. Clason", "muc": "Nghề", "yt": "2026-12-15T11:45", "link": "https://s.shopee.vn/1qeLAUmJat"}, {"slug": "so-dua", "video": "Sọ Dừa", "book": "Truyện Cổ Tích Việt Nam Đặc Sắc (Đinh Tị)", "author": "Cổ tích Việt Nam", "muc": "Sách cho con", "yt": "2026-12-15T18:45", "link": "https://s.shopee.vn/4B2G7Jn3Ty"}, {"slug": "toi-thay-hoa-vang", "video": "Tôi thấy hoa vàng trên cỏ xanh", "book": "Tôi Thấy Hoa Vàng Trên Cỏ Xanh", "author": "Nguyễn Nhật Ánh", "muc": "Tuổi 17", "yt": "2026-12-15T20:45", "link": "https://s.shopee.vn/80EygIi3Ix"}, {"slug": "thoi-quen-nguyen-tu", "video": "Thói quen nguyên tử", "book": "Atomic Habits - Thay Đổi Tí Hon Hiệu Quả Bất Ngờ", "author": "James Clear", "muc": "Nghề", "yt": "2026-12-16T11:45", "link": "https://s.shopee.vn/8Krp4ugmcz"}, {"slug": "cay-khe", "video": "Cây khế", "book": "Truyện Cổ Tích Việt Nam Đặc Sắc (Đinh Tị)", "author": "Cổ tích Việt Nam", "muc": "Sách cho con", "yt": "2026-12-16T18:45", "link": "https://s.shopee.vn/4B2G7Jn3Ty"}, {"slug": "nha-gia-kim", "video": "Nhà giả kim", "book": "Nhà Giả Kim", "author": "Paulo Coelho", "muc": "Tri thức & tâm hồn", "yt": "2026-12-16T20:45", "link": "https://s.shopee.vn/9AQw4RdbwC"}, {"slug": "tuoi-tre-dang-gia-bao-nhieu", "video": "Tuổi trẻ đáng giá bao nhiêu", "book": "Tuổi Trẻ Đáng Giá Bao Nhiêu", "author": "Rosie Nguyễn", "muc": "Nghề", "yt": "2026-12-17T11:45", "link": "https://s.shopee.vn/8AYOsbhPxy"}, {"slug": "thanh-giong", "video": "Thánh Gióng", "book": "Truyện Cổ Tích Việt Nam Đặc Sắc (Đinh Tị)", "author": "Cổ tích Việt Nam", "muc": "Sách cho con", "yt": "2026-12-17T18:45", "link": "https://s.shopee.vn/4B2G7Jn3Ty"}, {"slug": "mot-con-gian", "video": "Một cơn giận", "book": "Tuyển Tập Thạch Lam", "author": "Thạch Lam", "muc": "Tuổi 17", "yt": "2026-12-17T20:45", "link": "https://s.shopee.vn/1W1UlsnaGn"}, {"slug": "chiec-vong-co", "video": "Chiếc vòng cổ", "book": "Truyện ngắn Guy de Maupassant", "author": "Guy de Maupassant", "muc": "Đời", "yt": "2026-12-18T11:45", "link": null}, {"slug": "su-tich-cay-vu-sua", "video": "Sự tích cây vú sữa", "book": "Truyện Cổ Tích Việt Nam Song Ngữ Việt - Anh (Đinh Tị)", "author": "Cổ tích Việt Nam", "muc": "Sách cho con", "yt": "2026-12-18T18:45", "link": "https://s.shopee.vn/70MRUYOC20"}, {"slug": "suy-tuong", "video": "Suy tưởng", "book": "Suy Tưởng - Meditations", "author": "Marcus Aurelius", "muc": "Tri thức & tâm hồn", "yt": "2026-12-18T20:45", "link": "https://s.shopee.vn/907Vs8eFHB"}, {"slug": "mot-dam-cuoi", "video": "Một đám cưới", "book": "Tuyển Tập Nam Cao", "author": "Nam Cao", "muc": "Đời", "yt": "2026-12-19T11:45", "link": "https://s.shopee.vn/4LLgJcmQ8z"}, {"slug": "vit-con-xau-xi", "video": "Vịt con xấu xí", "book": "Truyện Cổ Andersen (ấn bản đầy đủ)", "author": "H. C. Andersen", "muc": "Sách cho con", "yt": "2026-12-19T18:45", "link": "https://s.shopee.vn/7AfrgrNYh3"}, {"slug": "nhung-ngay-tho-au", "video": "Những ngày thơ ấu", "book": "Những Ngày Thơ Ấu", "author": "Nguyên Hồng", "muc": "Tuổi 17", "yt": "2026-12-19T20:45", "link": "https://s.shopee.vn/4qHwuXkW82"}, {"slug": "mon-qua-cua-cac-dao-si", "video": "Món quà của các đạo sĩ", "book": "Chiếc Lá Cuối Cùng Và Những Chuyện Khác", "author": "O. Henry", "muc": "Đời", "yt": "2026-12-20T11:45", "link": "https://s.shopee.vn/4Vf6Vvlmo0"}, {"slug": "ngu-ngon-viet-nam", "video": "Ngụ ngôn Việt Nam: Thầy bói xem voi, Ếch ngồi đáy giếng", "book": "Truyện ngụ ngôn Việt Nam", "author": "Ngụ ngôn Việt Nam", "muc": "Sách cho con", "yt": "2026-12-20T18:45", "link": null}, {"slug": "duong-xua-may-trang", "video": "Đường xưa mây trắng", "book": "Đường Xưa Mây Trắng (bộ tác phẩm Thích Nhất Hạnh)", "author": "Thích Nhất Hạnh", "muc": "Tri thức & tâm hồn", "yt": "2026-12-20T20:45", "link": "https://s.shopee.vn/4fyWiEl9T1"}];
+const B=[{"slug": "gio-lanh-dau-mua", "video": "Gió lạnh đầu mùa", "book": "Gió Lạnh Đầu Mùa", "author": "Thạch Lam", "muc": "Sách cho con", "yt": "2026-12-12T19:00", "link": "https://s.shopee.vn/1BOeNGoqwh", "ytid": "6MgwxrIBnHM"}, {"slug": "hoang-tu-hanh-phuc", "video": "Hoàng tử Hạnh phúc", "book": "Chàng Hoàng Tử Hạnh Phúc", "author": "Oscar Wilde", "muc": "Sách cho con", "yt": "2026-12-12T20:00", "link": "https://s.shopee.vn/1gKuyBmwvq", "ytid": "-ouwJKfH5nQ"}, {"slug": "nguoi-khong-lo-ich-ky", "video": "Người khổng lồ ích kỷ", "book": "Chàng Hoàng Tử Hạnh Phúc (có truyện Người khổng lồ ích kỷ)", "author": "Oscar Wilde", "muc": "Sách cho con", "yt": "2026-12-12T20:30", "link": "https://s.shopee.vn/1gKuyBmwvq", "ytid": "EWhgphDImkI"}, {"slug": "duoi-bong-hoang-lan", "video": "Dưới bóng hoàng lan", "book": "Tuyển Tập Thạch Lam", "author": "Thạch Lam", "muc": "Tuổi 17", "yt": "2026-12-13T15:00", "link": "https://s.shopee.vn/1W1UlsnaGn", "ytid": "N8dFaupuKzQ"}, {"slug": "co-hang-xen", "video": "Cô hàng xén", "book": "Tuyển Tập Thạch Lam", "author": "Thạch Lam", "muc": "Đời", "yt": "2026-12-13T15:10", "link": "https://s.shopee.vn/1W1UlsnaGn", "ytid": "CBApNsjv7rY"}, {"slug": "nguoi-giau-nhat-babylon-1", "video": "Người giàu có nhất thành Babylon (tập 1)", "book": "Người Giàu Có Nhất Thành Babylon", "author": "George S. Clason", "muc": "Nghề", "yt": "2026-12-13T15:20", "link": "https://s.shopee.vn/1qeLAUmJat", "ytid": "QnbEcsIW0CM"}, {"slug": "di-tim-le-song", "video": "Đi tìm lẽ sống", "book": "Đi Tìm Lẽ Sống", "author": "Viktor Frankl", "muc": "Tri thức & tâm hồn", "yt": "2026-12-13T15:30", "link": "https://s.shopee.vn/AUwJURxjtq", "ytid": "NzA47afU3eA"}, {"slug": "hai-dua-tre", "video": "Hai đứa trẻ", "book": "Danh Tác Việt Nam – Truyện Ngắn Thạch Lam", "author": "Thạch Lam", "muc": "Tuổi 17", "yt": "2026-12-13T16:00", "link": "https://s.shopee.vn/1Li4ZZoDbk", "ytid": "jMu0S27ovWg"}, {"slug": "hoa-sen-tren-tuyet", "video": "Hoa sen trên tuyết", "book": "Hoa Sen Trên Tuyết", "author": "Nguyên Phong", "muc": "Tri thức & tâm hồn", "yt": "2026-12-13T20:45", "link": "https://s.shopee.vn/AKctI8yNEp", "ytid": "0fffoGCAf98"}, {"slug": "nguoi-giau-nhat-babylon-2", "video": "Người giàu có nhất thành Babylon (tập 2)", "book": "Người Giàu Có Nhất Thành Babylon", "author": "George S. Clason", "muc": "Nghề", "yt": "2026-12-14T11:45", "link": "https://s.shopee.vn/1qeLAUmJat", "ytid": null}, {"slug": "tam-cam", "video": "Tấm Cám", "book": "Truyện Cổ Tích Việt Nam Đặc Sắc (Đinh Tị)", "author": "Cổ tích Việt Nam", "muc": "Sách cho con", "yt": "2026-12-14T18:45", "link": "https://s.shopee.vn/4B2G7Jn3Ty", "ytid": null}, {"slug": "chiec-la-cuoi-cung", "video": "Chiếc lá cuối cùng", "book": "Chiếc Lá Cuối Cùng Và Những Chuyện Khác", "author": "O. Henry", "muc": "Tuổi 17", "yt": "2026-12-14T20:45", "link": "https://s.shopee.vn/4Vf6Vvlmo0", "ytid": null}, {"slug": "nguoi-giau-nhat-babylon-3", "video": "Người giàu có nhất thành Babylon (tập 3)", "book": "Người Giàu Có Nhất Thành Babylon", "author": "George S. Clason", "muc": "Nghề", "yt": "2026-12-15T11:45", "link": "https://s.shopee.vn/1qeLAUmJat", "ytid": null}, {"slug": "so-dua", "video": "Sọ Dừa", "book": "Truyện Cổ Tích Việt Nam Đặc Sắc (Đinh Tị)", "author": "Cổ tích Việt Nam", "muc": "Sách cho con", "yt": "2026-12-15T18:45", "link": "https://s.shopee.vn/4B2G7Jn3Ty", "ytid": null}, {"slug": "toi-thay-hoa-vang", "video": "Tôi thấy hoa vàng trên cỏ xanh", "book": "Tôi Thấy Hoa Vàng Trên Cỏ Xanh", "author": "Nguyễn Nhật Ánh", "muc": "Tuổi 17", "yt": "2026-12-15T20:45", "link": "https://s.shopee.vn/80EygIi3Ix", "ytid": null}, {"slug": "thoi-quen-nguyen-tu", "video": "Thói quen nguyên tử", "book": "Atomic Habits - Thay Đổi Tí Hon Hiệu Quả Bất Ngờ", "author": "James Clear", "muc": "Nghề", "yt": "2026-12-16T11:45", "link": "https://s.shopee.vn/8Krp4ugmcz", "ytid": null}, {"slug": "cay-khe", "video": "Cây khế", "book": "Truyện Cổ Tích Việt Nam Đặc Sắc (Đinh Tị)", "author": "Cổ tích Việt Nam", "muc": "Sách cho con", "yt": "2026-12-16T18:45", "link": "https://s.shopee.vn/4B2G7Jn3Ty", "ytid": null}, {"slug": "nha-gia-kim", "video": "Nhà giả kim", "book": "Nhà Giả Kim", "author": "Paulo Coelho", "muc": "Tri thức & tâm hồn", "yt": "2026-12-16T20:45", "link": "https://s.shopee.vn/9AQw4RdbwC", "ytid": null}, {"slug": "tuoi-tre-dang-gia-bao-nhieu", "video": "Tuổi trẻ đáng giá bao nhiêu", "book": "Tuổi Trẻ Đáng Giá Bao Nhiêu", "author": "Rosie Nguyễn", "muc": "Nghề", "yt": "2026-12-17T11:45", "link": "https://s.shopee.vn/8AYOsbhPxy", "ytid": null}, {"slug": "thanh-giong", "video": "Thánh Gióng", "book": "Truyện Cổ Tích Việt Nam Đặc Sắc (Đinh Tị)", "author": "Cổ tích Việt Nam", "muc": "Sách cho con", "yt": "2026-12-17T18:45", "link": "https://s.shopee.vn/4B2G7Jn3Ty", "ytid": null}, {"slug": "mot-con-gian", "video": "Một cơn giận", "book": "Tuyển Tập Thạch Lam", "author": "Thạch Lam", "muc": "Tuổi 17", "yt": "2026-12-17T20:45", "link": "https://s.shopee.vn/1W1UlsnaGn", "ytid": null}, {"slug": "chiec-vong-co", "video": "Chiếc vòng cổ", "book": "Truyện ngắn Guy de Maupassant", "author": "Guy de Maupassant", "muc": "Đời", "yt": "2026-12-18T11:45", "link": null, "ytid": null}, {"slug": "su-tich-cay-vu-sua", "video": "Sự tích cây vú sữa", "book": "Truyện Cổ Tích Việt Nam Song Ngữ Việt - Anh (Đinh Tị)", "author": "Cổ tích Việt Nam", "muc": "Sách cho con", "yt": "2026-12-18T18:45", "link": "https://s.shopee.vn/70MRUYOC20", "ytid": null}, {"slug": "suy-tuong", "video": "Suy tưởng", "book": "Suy Tưởng - Meditations", "author": "Marcus Aurelius", "muc": "Tri thức & tâm hồn", "yt": "2026-12-18T20:45", "link": "https://s.shopee.vn/907Vs8eFHB", "ytid": null}, {"slug": "mot-dam-cuoi", "video": "Một đám cưới", "book": "Tuyển Tập Nam Cao", "author": "Nam Cao", "muc": "Đời", "yt": "2026-12-19T11:45", "link": "https://s.shopee.vn/4LLgJcmQ8z", "ytid": null}, {"slug": "vit-con-xau-xi", "video": "Vịt con xấu xí", "book": "Truyện Cổ Andersen (ấn bản đầy đủ)", "author": "H. C. Andersen", "muc": "Sách cho con", "yt": "2026-12-19T18:45", "link": "https://s.shopee.vn/7AfrgrNYh3", "ytid": null}, {"slug": "nhung-ngay-tho-au", "video": "Những ngày thơ ấu", "book": "Những Ngày Thơ Ấu", "author": "Nguyên Hồng", "muc": "Tuổi 17", "yt": "2026-12-19T20:45", "link": "https://s.shopee.vn/4qHwuXkW82", "ytid": null}, {"slug": "mon-qua-cua-cac-dao-si", "video": "Món quà của các đạo sĩ", "book": "Chiếc Lá Cuối Cùng Và Những Chuyện Khác", "author": "O. Henry", "muc": "Đời", "yt": "2026-12-20T11:45", "link": "https://s.shopee.vn/4Vf6Vvlmo0", "ytid": null}, {"slug": "ngu-ngon-viet-nam", "video": "Ngụ ngôn Việt Nam: Thầy bói xem voi, Ếch ngồi đáy giếng", "book": "Truyện ngụ ngôn Việt Nam", "author": "Ngụ ngôn Việt Nam", "muc": "Sách cho con", "yt": "2026-12-20T18:45", "link": null, "ytid": null}, {"slug": "duong-xua-may-trang", "video": "Đường xưa mây trắng", "book": "Đường Xưa Mây Trắng (bộ tác phẩm Thích Nhất Hạnh)", "author": "Thích Nhất Hạnh", "muc": "Tri thức & tâm hồn", "yt": "2026-12-20T20:45", "link": "https://s.shopee.vn/4fyWiEl9T1", "ytid": null}];
+const C={'Sách cho con':['🧸','#ffe3d6'],'Tuổi 17':['🌱','#dff3e4'],'Đời':['🍂','#f6e7d2'],'Nghề':['💼','#dde8fb'],'Tri thức & tâm hồn':['🕯️','#ece3f7']};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
 const now=Date.now();
-const live=B.filter(b=>new Date(b.yt+':00+07:00').getTime()<=now).reverse();
-const MUC=['Tất cả',...new Set(live.map(b=>b.muc))];
+const live=B.filter(b=>/^\d{4}-/.test(b.yt)&&new Date(b.yt+':00+07:00').getTime()<=now).reverse();
+const MUC=['Tất cả',...Object.keys(C).filter(m=>live.some(b=>b.muc===m))];
 let muc='Tất cả';
-const q=document.getElementById('q'),list=document.getElementById('list'),empty=document.getElementById('empty'),chips=document.getElementById('chips');
-const day=s=>{const [y,m,d]=s.slice(0,10).split('-');return d+'/'+m};
+const $=id=>document.getElementById(id);
+const q=$('q'),list=$('list'),empty=$('empty'),cats=$('cats'),count=$('count');
+const ytu=b=>b.ytid?'https://www.youtube.com/shorts/'+encodeURIComponent(b.ytid):'';
+function card(b){
+  const [ic,col]=C[b.muc]||['📖','#eee'];const u=ytu(b);
+  const img=`<img src="covers/${esc(b.slug)}.jpg" alt="Ảnh bìa video ${esc(b.video)}" loading="lazy" width="300" height="534"><span class="tag" style="background:${col}">${ic} ${esc(b.muc)}</span>`;
+  const cover=u?`<a class="cover" href="${u}" target="_blank" rel="noopener" aria-label="Xem video ${esc(b.video)} trên YouTube">${img}<span class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg></span></a>`:`<div class="cover">${img}</div>`;
+  const title=u?`<a class="vid" href="${u}" target="_blank" rel="noopener">${esc(b.video)} <span class="yt">▶ Xem video</span></a>`:`<span class="vid">${esc(b.video)}</span>`;
+  const buy=b.link?`<a class="buy" href="${esc(b.link)}" target="_blank" rel="noopener">🛒 Mua sách</a>`:'<span class="wait">Link mua đang cập nhật</span>';
+  return `<article class="card" id="${esc(b.slug)}">${cover}${title}<span class="au">${esc(b.book)} · ${esc(b.author)}</span>${buy}</article>`;
+}
 function draw(){
   const t=fold(q.value.trim());
   const r=live.filter(b=>(muc==='Tất cả'||b.muc===muc)&&(!t||fold(b.video+' '+b.book+' '+b.author).includes(t)));
-  list.innerHTML=r.map(b=>`<article class="item" id="${esc(b.slug)}"><img src="covers/${esc(b.slug)}.jpg" alt="Ảnh bìa video ${esc(b.video)}" loading="lazy" width="84" height="150"><div class="meta"><span class="muc">${esc(b.muc)} · ${day(b.yt)}</span><span class="vid">${esc(b.video)}</span><span class="bk">Sách: ${esc(b.book)} · ${esc(b.author)}</span>${b.link?`<a class="buy" href="${esc(b.link)}" target="_blank" rel="noopener">Mua trên Shopee</a>`:'<span class="wait">Link mua đang cập nhật</span>'}</div></article>`).join('');
+  list.innerHTML=r.map(card).join('');
   empty.hidden=r.length>0;
-  const h=location.hash.slice(1);const el=h&&document.getElementById(h);if(el){el.classList.add('hl')}
+  count.textContent=r.length?r.length+' cuốn sách':'';
+  const h=decodeURIComponent(location.hash.slice(1));const el=h&&document.getElementById(h);if(el)el.classList.add('hl');
 }
-chips.innerHTML=MUC.map(m=>`<button type="button" aria-pressed="${m===muc}">${esc(m)}</button>`).join('');
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;muc=b.textContent;for(const x of chips.children)x.setAttribute('aria-pressed',x===b);draw()});
+cats.innerHTML=MUC.map(m=>{const [ic,col]=m==='Tất cả'?['🌈','#fff1c9']:C[m];return `<button type="button" data-m="${esc(m)}" style="background:${col}" aria-pressed="${m===muc}"><i aria-hidden="true">${ic}</i>${esc(m)}</button>`}).join('');
+cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;muc=b.dataset.m;for(const x of cats.children)x.setAttribute('aria-pressed',x===b);draw()});
 q.addEventListener('input',draw);
 window.addEventListener('hashchange',draw);
 draw();
-const h=location.hash.slice(1);const el=h&&document.getElementById(h);if(el)el.scrollIntoView();
+const h=decodeURIComponent(location.hash.slice(1));const el=h&&document.getElementById(h);if(el)el.scrollIntoView();
 }
 </script>
 </body>
