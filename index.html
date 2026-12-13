@@ -34,7 +34,7 @@ input:focus{border-color:var(--acc);background:#fff}
 .card.hl{outline:3px solid var(--acc)}
 .cover{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#eee}
 .cover img{width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;left:8px;top:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.tag{position:absolute;left:8px;top:8px;color:var(--ink);white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
 .play{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
 .vid{font-weight:800;font-size:16px;line-height:1.3;color:var(--ink);text-decoration:none}
 a.vid:hover{text-decoration:underline}
@@ -46,6 +46,13 @@ a.vid:focus-visible,.cover:focus-visible{outline:3px solid var(--acc);outline-of
 .buy:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .wait{margin-top:auto;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#f1efe9;color:var(--soft);font-size:13px;text-align:center}
 .empty{color:var(--soft);padding:24px 0;text-align:center}
+.follow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px}
+.follow a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;color:#fff}
+.follow a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.follow .fb{background:#1877f2}.follow .yt{background:#e62117}.follow .tt{background:#111}
+.follow-box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 14px;margin:28px 0 0;text-align:center}
+.follow-box h2{font-family:Nunito,"Be Vietnam Pro",sans-serif;font-size:20px;margin:0 0 4px}
+.follow-box p{margin:0 0 12px;color:var(--soft);font-size:14px}
 footer{font-size:13px;color:var(--soft);text-align:center;padding:28px 16px 36px}
 </style>
 </head>
@@ -55,12 +62,14 @@ footer{font-size:13px;color:var(--soft);text-align:center;padding:28px 16px 36px
  <div class="hi" aria-hidden="true">📚</div>
  <h1>Tủ sách nhỏ của Người Mang Chữ</h1>
  <p>Mỗi video là một cuốn sách hay ✨</p>
+ <nav class="follow" aria-label="Kênh của Người Mang Chữ"><a class="fb" href="https://www.facebook.com/Nguoimangchu" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l.5-4H14V8.5c0-.3.2-.5.5-.5z"/></svg>Facebook</a><a class="yt" href="https://www.youtube.com/channel/UCCMaFwCW6JzRDJpwYojwN2w" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9 7.5v9l8-4.5z"/></svg>YouTube</a><a class="tt" href="https://www.tiktok.com/@nguoimangchu" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16 3c.3 2.2 1.7 3.8 4 4v3c-1.5 0-2.8-.4-4-1.2V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 13 15V3z"/></svg>TikTok</a></nav>
  <div class="search"><span aria-hidden="true">🔍</span><label for="q" style="position:absolute;left:-9999px">Tìm sách</label><input id="q" type="search" placeholder="Tìm tên video bạn vừa xem…" autocomplete="off"></div>
 </header>
 <nav class="cats" id="cats" aria-label="Lọc theo mục"></nav>
 <p class="count" id="count"></p>
 <main class="grid" id="list"></main>
 <p class="empty" id="empty" hidden>Chưa thấy cuốn nào khớp 🙈 Bạn thử gõ ít chữ hơn nhé.</p>
+<section class="follow-box"><h2>Theo dõi Người Mang Chữ 💌</h2><p>Chọn kênh bạn hay xem để nhận video sách mới mỗi ngày (11:30 · 18:30 · 20:30)</p><nav class="follow" style="margin:0" aria-label="Theo dõi kênh"><a class="fb" href="https://www.facebook.com/Nguoimangchu" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l.5-4H14V8.5c0-.3.2-.5.5-.5z"/></svg>Facebook</a><a class="yt" href="https://www.youtube.com/channel/UCCMaFwCW6JzRDJpwYojwN2w" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9 7.5v9l8-4.5z"/></svg>YouTube</a><a class="tt" href="https://www.tiktok.com/@nguoimangchu" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16 3c.3 2.2 1.7 3.8 4 4v3c-1.5 0-2.8-.4-4-1.2V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 13 15V3z"/></svg>TikTok</a></nav></section>
 </div>
 <footer>Bấm tên video để xem lại trên YouTube · Bấm “Mua sách” để mua trên Shopee.<br>Người Mang Chữ nhận hoa hồng tiếp thị liên kết khi bạn mua qua link (giá không đổi với bạn).</footer>
 <script>
