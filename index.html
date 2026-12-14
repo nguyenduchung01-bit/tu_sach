@@ -88,6 +88,16 @@ footer{font-size:13px;color:var(--soft);text-align:center;padding:28px 16px 36px
 .hpills .ic:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .hpills .p1,.hpills .p2,.hpills .p3{transform:none}
 .hero{padding-bottom:54px}
+.pm{position:fixed;inset:0;z-index:50;background:rgba(18,24,40,.82);display:flex;align-items:center;justify-content:center;padding:14px}
+.pm[hidden]{display:none}
+.pb{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;max-height:100%}
+.pf{height:min(78vh,720px);aspect-ratio:9/16;max-width:92vw;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.pf iframe{width:100%;height:100%;border:0;display:block}
+.pt{color:#fff;font-weight:700;font-size:14px;text-align:center;max-width:92vw}
+.pt a{color:#F2C879;font-weight:600;margin-left:8px;white-space:nowrap}
+.px{position:absolute;right:-10px;top:-10px;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:#1F2A44;color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:2}
+.px:focus-visible,.pt a:focus-visible{outline:3px solid #F2C879;outline-offset:2px}
+@media(max-width:560px){.px{right:4px;top:4px;background:rgba(31,42,68,.85)}}
 </style>
 </head>
 <body>
@@ -112,6 +122,7 @@ footer{font-size:13px;color:var(--soft);text-align:center;padding:28px 16px 36px
 <p class="empty" id="empty" hidden>Chưa thấy cuốn nào khớp 🙈 Bạn thử gõ ít chữ hơn nhé.</p>
 <section class="follow-box"><h2>Theo dõi Người Mang Chữ 💌</h2><p>Chọn kênh bạn hay xem để nhận video sách mới mỗi ngày (11:30 · 18:30 · 20:30)</p><nav class="follow" style="margin:0" aria-label="Theo dõi kênh"><a class="fb" href="https://www.facebook.com/Nguoimangchu" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l.5-4H14V8.5c0-.3.2-.5.5-.5z"/></svg>Facebook</a><a class="yt" href="https://www.youtube.com/channel/UCCMaFwCW6JzRDJpwYojwN2w" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9 7.5v9l8-4.5z"/></svg>YouTube</a><a class="tt" href="https://www.tiktok.com/@nguoimangchu" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16 3c.3 2.2 1.7 3.8 4 4v3c-1.5 0-2.8-.4-4-1.2V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 13 15V3z"/></svg>TikTok</a></nav></section>
 </div>
+<div class="pm" id="pm" hidden role="dialog" aria-modal="true" aria-label="Xem video"><div class="pb"><button class="px" id="px" type="button" aria-label="Đóng video">✕</button><div class="pf" id="pf"></div><div class="pt"><span id="ptt"></span><a id="pyt" href="#" target="_blank" rel="noopener">Mở trên YouTube ↗</a></div></div></div>
 <footer>Bấm tên video để xem lại trên YouTube · Bấm “Mua sách” để mua trên Shopee.<br>Người Mang Chữ nhận hoa hồng tiếp thị liên kết khi bạn mua qua link (giá không đổi với bạn).</footer>
 <script>
 {
@@ -129,8 +140,8 @@ const ytu=b=>b.ytid?'https://www.youtube.com/shorts/'+encodeURIComponent(b.ytid)
 function card(b){
   const [ic,col]=C[b.muc]||['📖','#eee'];const u=ytu(b);
   const img=`<img src="covers/${esc(b.slug)}.jpg" alt="Ảnh bìa video ${esc(b.video)}" loading="lazy" width="300" height="534"><span class="tag" style="background:${col}">${ic} ${esc(b.muc)}</span>`;
-  const cover=u?`<a class="cover" href="${u}" target="_blank" rel="noopener" aria-label="Xem video ${esc(b.video)} trên YouTube">${img}<span class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg></span></a>`:`<div class="cover">${img}</div>`;
-  const title=u?`<a class="vid" href="${u}" target="_blank" rel="noopener">${esc(b.video)} <span class="yt">▶ Xem video</span></a>`:`<span class="vid">${esc(b.video)}</span>`;
+  const cover=u?`<a class="cover" href="${u}" data-yt="${esc(b.ytid)}" data-t="${esc(b.video)}" target="_blank" rel="noopener" aria-label="Phát video ${esc(b.video)}">${img}<span class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg></span></a>`:`<div class="cover">${img}</div>`;
+  const title=u?`<a class="vid" href="${u}" data-yt="${esc(b.ytid)}" data-t="${esc(b.video)}" target="_blank" rel="noopener">${esc(b.video)} <span class="yt">▶ Xem video</span></a>`:`<span class="vid">${esc(b.video)}</span>`;
   const buy=b.link?`<a class="buy" href="${esc(b.link)}" target="_blank" rel="noopener">🛒 Mua sách</a>`:'<span class="wait">Link mua đang cập nhật</span>';
   return `<article class="card" id="${esc(b.slug)}">${cover}${title}<span class="au">${esc(b.book)} · ${esc(b.author)}</span>${buy}</article>`;
 }
@@ -145,6 +156,16 @@ function draw(){
 cats.innerHTML=MUC.map(m=>{const [ic,col]=m==='Tất cả'?['🌈','#fff1c9']:C[m];return `<button type="button" data-m="${esc(m)}" style="background:${col}" aria-pressed="${m===muc}"><i aria-hidden="true">${ic}</i>${esc(m)}</button>`}).join('');
 cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;muc=b.dataset.m;for(const x of cats.children)x.setAttribute('aria-pressed',x===b);draw()});
 q.addEventListener('input',draw);
+
+const pm=$('pm'),pf=$('pf');let lastF=null;
+function openP(id,t,a){lastF=a;$('ptt').textContent=t;$('pyt').href='https://www.youtube.com/shorts/'+encodeURIComponent(id);
+ pf.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1" title="'+esc(t)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+ pm.hidden=false;document.body.style.overflow='hidden';$('px').focus()}
+function closeP(){pm.hidden=true;pf.innerHTML='';document.body.style.overflow='';if(lastF)lastF.focus()}
+list.addEventListener('click',e=>{const a=e.target.closest('a[data-yt]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();openP(a.dataset.yt,a.dataset.t,a)});
+$('px').addEventListener('click',closeP);
+pm.addEventListener('click',e=>{if(e.target===pm)closeP()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pm.hidden)closeP()});
 window.addEventListener('hashchange',draw);
 draw();
 const h=decodeURIComponent(location.hash.slice(1));const el=h&&document.getElementById(h);if(el)el.scrollIntoView();
