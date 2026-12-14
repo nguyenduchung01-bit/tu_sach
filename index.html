@@ -28,7 +28,7 @@ input:focus{border-color:var(--acc);background:#fff}
 .cats button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .count{color:var(--soft);font-size:14px;margin:14px 2px 10px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media(max-width:639px){.cats{gap:6px;margin:14px 0 4px}.cats button{min-height:52px;padding:6px 4px;border-radius:14px;font-size:12.5px;gap:1px}.cats button i{font-size:18px}.count{margin:10px 2px 8px}}
+@media(max-width:639px){.cats{gap:6px;margin:14px 0 4px;grid-auto-rows:56px}.cats button{min-height:0;height:56px;padding:4px;overflow:hidden;line-height:1.15;border-radius:14px;font-size:12.5px;gap:1px}.cats button i{font-size:18px}.count{margin:10px 2px 8px}}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 0 var(--line);scroll-margin-top:16px}
