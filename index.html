@@ -121,6 +121,8 @@ body{background:#C9DEF0 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www
 @media(max-width:639px){.au,.rv{display:none}.vid{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.play{width:32px;height:32px;right:5px;bottom:5px}.play svg{width:13px;height:13px}.yt{font-size:11px}.card{gap:5px}}
 /* MAY TINH: nut play to hon (Sep 15/12) */
 @media(min-width:640px){.play{width:52px;height:52px;right:10px;bottom:10px}.play svg{width:22px;height:22px}}
+/* DIEN THOAI: o theo doi gon, 3 nut 1 dong (Sep 15/12) */
+@media(max-width:639px){.follow-box{padding:10px 10px 12px;margin-top:18px;border-radius:16px}.follow-box h2{font-size:16px;margin:0 0 2px}.follow-box p{font-size:11.5px;margin:0 0 8px}.follow-box .follow{flex-wrap:nowrap;gap:6px;margin:0}.follow-box .follow a{min-height:34px;padding:6px 10px;font-size:12.5px;gap:4px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -146,7 +148,7 @@ body{background:#C9DEF0 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www
 <section class="follow-box"><h2>Theo dõi Người Mang Chữ 💌</h2><p>Chọn kênh bạn hay xem để nhận video sách mới mỗi ngày (11:30 · 18:30 · 20:30)</p><nav class="follow" style="margin:0" aria-label="Theo dõi kênh"><a class="fb" href="https://www.facebook.com/Nguoimangchu" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l.5-4H14V8.5c0-.3.2-.5.5-.5z"/></svg>Facebook</a><a class="yt" href="https://www.youtube.com/channel/UCCMaFwCW6JzRDJpwYojwN2w" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9 7.5v9l8-4.5z"/></svg>YouTube</a><a class="tt" href="https://www.tiktok.com/@nguoimangchu" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16 3c.3 2.2 1.7 3.8 4 4v3c-1.5 0-2.8-.4-4-1.2V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 13 15V3z"/></svg>TikTok</a></nav></section>
 </div>
 <div class="pm" id="pm" hidden role="dialog" aria-modal="true" aria-label="Xem video"><div class="pb"><button class="px" id="px" type="button" aria-label="Đóng video">✕</button><div class="pf" id="pf"></div><div class="pt"><span id="ptt"></span><a id="pyt" href="#" target="_blank" rel="noopener">Mở trên YouTube ↗</a></div></div></div>
-<footer><div class="vc" id="vc" hidden>👀 <span>Đã có <b id="vcn"></b> lượt ghé thăm</span></div><br><div class="fn">Bấm tên video để xem lại trên YouTube · Bấm “Mua sách” để mua trên trang của đối tác liên kết.<br>Người Mang Chữ nhận hoa hồng tiếp thị liên kết khi bạn mua qua link (giá không đổi với bạn).</div></footer>
+<footer><div class="vc" id="vc" hidden>👀 <span>Đã có <b id="vcn"></b> lượt ghé thăm</span></div><br><div class="fn">Bấm play để xem review nhanh, bấm xem thêm để xem review chi tiết<br>Đối tác bán sách trả phí review cho Người Mang Chữ, bạn mua ủng hộ nha!</div></footer>
 <script>
 /* Bo dem luot ghe tham GoatCounter: dien ma trang (vd 'nguoimangchu') vao GC. De trong = khong dem, khong hien. Chi hien SO THAT. */
 const GC='nguoimangchu';
