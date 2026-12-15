@@ -131,7 +131,7 @@ body{background:#C9DEF0 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www
 /* Bo dem luot ghe tham GoatCounter: dien ma trang (vd 'nguoimangchu') vao GC. De trong = khong dem, khong hien. Chi hien SO THAT. */
 const GC='nguoimangchu';
 if(GC){const s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';document.head.appendChild(s);
-fetch('https://'+GC+'.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():Promise.reject()).then(j=>{const n=parseInt(String(j.count).replace(/\D/g,''),10);if(n>0){document.getElementById('vcn').textContent=n.toLocaleString('vi-VN');document.getElementById('vc').hidden=false}}).catch(()=>{})}
+fetch('https://'+GC+'.goatcounter.com/counter/%2F.json').then(r=>r.ok?r.json():Promise.reject()).then(j=>{const n=parseInt(String(j.count).replace(/\D/g,''),10);if(n>0){document.getElementById('vcn').textContent=n.toLocaleString('vi-VN');document.getElementById('vc').hidden=false}}).catch(()=>{})}
 </script>
 <script>
 {
