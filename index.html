@@ -186,7 +186,7 @@ function card(b){
   const img=`<img src="covers/${esc(b.slug)}.jpg" alt="Ảnh bìa video ${esc(b.video)}" loading="lazy" width="300" height="534"><span class="tag" style="background:${col}">${ic} ${esc(b.muc)}</span>`;
   const cover=u?`<a class="cover" href="${u}" data-yt="${esc(b.ytid)}" data-t="${esc(b.video)}" target="_blank" rel="noopener" aria-label="Phát video ${esc(b.video)}">${img}<span class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg></span></a>`:`<div class="cover">${img}</div>`;
   const mu=b.dai?'https://www.youtube.com/watch?v='+encodeURIComponent(b.dai):u;
-  const more=mu?`<a class="yt" href="${mu}" target="_blank" rel="noopener">▶ Xem thêm<span class="rv"> review sách</span></a>`:'';
+  const more=mu?`<a class="yt" href="${mu}" target="_blank" rel="noopener">▶ Xem review<span class="rv"> chi tiết sách</span></a>`:'';
   const title=(u?`<a class="vid" href="${u}" data-yt="${esc(b.ytid)}" data-t="${esc(b.video)}" target="_blank" rel="noopener">${esc(b.video)}</a>`:`<span class="vid">${esc(b.video)}</span>`)+more;
   const buy=b.link?`<a class="buy" href="${esc(b.link)}" target="_blank" rel="noopener">🛒 Mua sách</a>`:'<span class="wait">Link mua đang cập nhật</span>';
   return `<article class="card" id="${esc(b.slug)}">${cover}${title}<span class="au">${esc(b.book)} · ${esc(b.author)}</span>${buy}</article>`;
