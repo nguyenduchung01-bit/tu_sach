@@ -175,18 +175,18 @@ body{background:#EAF0F7}
 .count{margin:6px 2px 4px}
 .grid{grid-template-columns:repeat(4,1fr);gap:5px}
 .card{padding:3px;gap:2px;border-width:1.5px;border-radius:9px}
-.cover{aspect-ratio:1/1;border-width:1px;border-radius:6px}.cover img{object-position:50% 14%}
+.cover{border-width:1px;border-radius:6px}
 .tag,.ci{display:none}
 .play{width:20px;height:20px;right:2px;bottom:2px}.play svg{width:8px;height:8px}
 .vid{font-size:10.5px;line-height:1.22;min-height:2.44em;text-align:center}
 .yt{font-size:9.5px;line-height:1.2;margin:0;padding:2px 0;text-align:center;white-space:nowrap}
-.buy,.wait{min-height:28px;border-radius:8px}.buy{font-size:11px;border-width:1px;gap:3px;white-space:nowrap}.wait{font-size:8.5px;line-height:1.1;border-width:1px}
+.buy,.wait{min-height:24px;border-radius:7px}.buy{font-size:10px;border-width:1px;gap:3px;white-space:nowrap}.wait{font-size:8.5px;line-height:1.1;border-width:1px}
 }
 /* MAY TINH: 6 cot, moi cot thang hang voi mot o muc (Sep 26/12) */
 @media(min-width:640px){
 .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .card{padding:7px;border-radius:14px}
-.cover{aspect-ratio:1/1;border-radius:9px}.cover img{object-position:50% 14%}
+.cover{border-radius:9px}
 .tag{display:none}
 .play{width:34px;height:34px;right:6px;bottom:6px}.play svg{width:14px;height:14px}
 .vid{font-size:14px;min-height:2.6em}
@@ -195,9 +195,19 @@ body{background:#EAF0F7}
 .card{padding:4px;border-radius:11px}.cover{border-radius:7px}
 .au,.rv,.ci{display:none}
 .vid{font-size:12px;text-align:center}.yt{font-size:10px;text-align:center}
-.buy,.wait{min-height:32px;border-radius:8px}.buy{font-size:12px;gap:3px;white-space:nowrap}.wait{font-size:9.5px;line-height:1.15}
+.buy,.wait{min-height:26px;border-radius:7px}.buy{font-size:11px;gap:3px;white-space:nowrap}.wait{font-size:9.5px;line-height:1.15}
 .play{width:24px;height:24px;right:3px;bottom:3px}.play svg{width:10px;height:10px}
 }
+/* MAY TINH RONG: nut Mua sach nho, nam cung hang voi Xem review (Sep 26/12) */
+@media(min-width:1200px){
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"c c" "t t" "a a" "y b";align-content:start;gap:5px 6px}
+.cover{grid-area:c}.vid{grid-area:t}.au{grid-area:a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card .yt{grid-area:y;align-self:center;margin:0;white-space:nowrap}
+.buy{justify-self:end}
+.rv{display:none}
+.buy,.wait{grid-area:b;margin:0;min-height:30px;padding:0 10px;border-radius:999px;font-size:12px}
+.wait{font-size:10px;line-height:1.15}
+}
+@media(min-width:1200px) and (max-width:1399px){.card{column-gap:4px}.ci{display:none}.card .yt{font-size:11px}.buy,.wait{padding:0 8px;font-size:11px}.wait{font-size:9px}}
 </style>
 </head>
 <body>
