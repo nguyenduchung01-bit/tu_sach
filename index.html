@@ -265,7 +265,7 @@ function card(b){
   const more=mu?`<a class="yt" href="${mu}" target="_blank" rel="noopener">▶ Xem review<span class="rv"> chi tiết sách</span></a>`:'';
   const title=(u?`<a class="vid" href="${u}" data-yt="${esc(b.ytid)}" data-t="${esc(b.video)}" target="_blank" rel="noopener">${esc(b.video)}</a>`:`<span class="vid">${esc(b.video)}</span>`)+more;
   const buy=b.link?`<a class="buy" href="${esc(b.link)}" target="_blank" rel="noopener"><i class="ci" style="font-style:normal">🛒 </i>Mua sách</a>`:'<span class="wait">Link mua đang cập nhật</span>';
-  return `<article class="card" id="${esc(b.slug)}">${cover}${title}<span class="au">${esc(b.book)} · ${esc(b.author)}</span>${buy}</article>`;
+  return `<article class="card" id="${esc(b.slug)}">${cover}${title}<span class="au">${esc(b.author)}</span>${buy}</article>`;
 }
 function draw(){
   const t=fold(q.value.trim());
