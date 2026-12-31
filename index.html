@@ -212,6 +212,46 @@ body{background:#EAF0F7}
 .cover{aspect-ratio:4/5;background:#f1ece0}.cover img{object-fit:contain}
 /* nut Play o chinh giua anh bia, hoi trong (Sep 26/12) */
 .cover .play{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);background:rgba(0,0,0,.45)}
+/* 5 COT THEO NHOM, bo o "Tat ca" (31/12) */
+.board{display:block}
+.col[hidden]{display:none}
+.colh{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;border:2px solid #F2C879;font:800 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);text-align:center}
+.colh i{font-style:normal;font-size:20px}
+.colh small{font-size:11px;font-weight:600;background:#fff;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.items{display:flex;flex-direction:column;gap:8px}
+.more{width:100%;margin-top:8px;min-height:40px;border:2px dashed #C9A45C;border-radius:12px;background:#fff;font:700 13px "Be Vietnam Pro",system-ui,sans-serif;color:#8A5200;cursor:pointer}
+.more:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.count:empty{display:none}
+@media(min-width:1000px){
+.cats{display:none!important}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start;margin-top:20px}
+.col{background:rgba(255,255,255,.55);border-radius:18px;padding:8px}
+.colh{position:sticky;top:0;z-index:5;border-radius:12px;min-height:52px;padding:6px;margin-bottom:8px}
+.board .card{display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-areas:"c t" "c y" "c a" "c b";grid-template-rows:auto auto auto 1fr;align-content:start;gap:2px 8px;padding:6px;border-radius:12px;border-width:1.5px}
+.board .cover{grid-area:c;align-self:start;border-width:1px;border-radius:8px}
+.board .vid{grid-area:t;font-size:13px;line-height:1.3;min-height:0;text-align:left}
+.board .card .yt{grid-area:y;margin:0;font-size:11px;line-height:1.3;text-align:left;justify-self:start}
+.board .au{grid-area:a;display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board .rv{display:none}
+.board .card .buy,.board .card .wait{grid-area:b;justify-self:start;align-self:end;margin:2px 0 0;min-height:26px;padding:0 10px;border-radius:999px;font-size:11px;white-space:nowrap}
+.board .card .wait{font-size:9.5px;padding:0 6px;white-space:normal;line-height:1.15}
+.board .play{width:26px;height:26px}.board .play svg{width:10px;height:10px}
+}
+@media(min-width:1000px) and (max-width:1199px){
+.board{gap:8px}.col{padding:5px}
+.board .card{grid-template-columns:52px minmax(0,1fr);gap:2px 6px;padding:4px}
+.board .vid{font-size:11.5px}.board .au{display:none}
+.board .card .buy,.board .card .wait{padding:0 7px;font-size:10px}.board .ci{display:none}
+.colh{font-size:12.5px;flex-wrap:wrap;gap:3px}
+}
+@media(max-width:999px){
+.board:not(.searching) .colh{display:none}
+.cats{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:10px!important}.cats button{grid-column:span 2;justify-content:center;padding:0 4px}.cats button:nth-child(n+4){grid-column:span 3}
+.colh{border-radius:999px;padding:6px 12px;margin:10px 0 8px;width:max-content;max-width:100%;margin-left:auto;margin-right:auto}
+.items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-items:stretch}
+.more{display:none}
+}
+@media(min-width:640px) and (max-width:999px){.items{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}}
 </style>
 </head>
 <body>
@@ -232,7 +272,7 @@ body{background:#EAF0F7}
 </svg><div><h1><span class="mini"><i>📚</i>Tủ sách nhỏ của<i>✨</i></span><span class="nm">Người Mang Chữ</span></h1><div class="tg">Mỗi video là một cuốn sách hay ✨</div></div></div><nav class="hpills" aria-label="Kênh của Người Mang Chữ"><a class="ic p1" href="https://www.facebook.com/Nguoimangchu" target="_blank" rel="noopener" aria-label="Facebook Người Mang Chữ" title="Facebook Người Mang Chữ"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#3b6fd4"/><path d="M17.5 26v-9h3l.5-3.5h-3.5v-2c0-1 .3-1.7 1.8-1.7H21V6.7c-.3 0-1.4-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5v2.5h-3V17h3v9z" fill="#fff"/></svg></a><a class="ic p2" href="https://www.tiktok.com/@nguoimangchu" target="_blank" rel="noopener" aria-label="TikTok @nguoimangchu" title="TikTok @nguoimangchu"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2a2a2a"/><path d="M17 7h3c.2 2 1.5 3.6 3.5 3.8v3c-1.3 0-2.5-.4-3.5-1.1V19a5 5 0 1 1-5-5v3.1a2 2 0 1 0 2 1.9z" fill="#fff"/></svg></a><a class="ic p3" href="https://www.youtube.com/channel/UCCMaFwCW6JzRDJpwYojwN2w" target="_blank" rel="noopener" aria-label="YouTube Người Mang Chữ" title="YouTube Người Mang Chữ"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#d93b30"/><rect x="6" y="9.5" width="20" height="13" rx="4" fill="#fff"/><path d="M14 13l5.5 3-5.5 3z" fill="#d93b30"/></svg></a></nav></header><div class="searchwrap"><p class="sub" style="text-align:center;margin-top:22px;margin-bottom:10px;display:none"></p><div class="search"><span aria-hidden="true">🔍</span><label for="q" style="position:absolute;left:-9999px">Tìm sách</label><input id="q" type="search" placeholder="Tìm tên sách trong video bạn vừa xem…" autocomplete="off"></div></div>
 <nav class="cats" id="cats" aria-label="Lọc theo mục"></nav>
 <p class="count" id="count"></p>
-<main class="grid" id="list"></main>
+<main class="board" id="list"></main>
 <p class="empty" id="empty" hidden>Chưa thấy cuốn nào khớp 🙈 Bạn thử gõ ít chữ hơn nhé.</p>
 <section class="follow-box"><h2>Theo dõi Người Mang Chữ 💌</h2><p>Chọn kênh bạn hay xem để nhận video sách mới mỗi ngày (trưa · chiều · tối)</p><nav class="follow" style="margin:0" aria-label="Theo dõi kênh"><a class="fb" href="https://www.facebook.com/Nguoimangchu" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l.5-4H14V8.5c0-.3.2-.5.5-.5z"/></svg>Facebook</a><a class="yt" href="https://www.youtube.com/channel/UCCMaFwCW6JzRDJpwYojwN2w" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9 7.5v9l8-4.5z"/></svg>YouTube</a><a class="tt" href="https://www.tiktok.com/@nguoimangchu" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16 3c.3 2.2 1.7 3.8 4 4v3c-1.5 0-2.8-.4-4-1.2V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 13 15V3z"/></svg>TikTok</a></nav></section>
 </div>
@@ -252,8 +292,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
 const now=Date.now();
 const live=B.filter(b=>/^\d{4}-/.test(b.yt)&&new Date(b.yt+':00+07:00').getTime()<=now).reverse();
-const MUC=['Tất cả',...Object.keys(C).filter(m=>live.some(b=>b.muc===m))];
-let muc='Tất cả';
+const MUC=Object.keys(C).filter(m=>live.some(b=>b.muc===m));
+let muc=MUC[0];
+const TOP=8, open=new Set();
 const $=id=>document.getElementById(id);
 const q=$('q'),list=$('list'),empty=$('empty'),cats=$('cats'),count=$('count');
 const ytu=b=>b.ytid?'https://www.youtube.com/shorts/'+encodeURIComponent(b.ytid):'';
@@ -269,15 +310,30 @@ function card(b){
 }
 function draw(){
   const t=fold(q.value.trim());
-  const r=live.filter(b=>(muc==='Tất cả'||b.muc===muc)&&(!t||fold(b.video+' '+b.book+' '+b.author).includes(t)));
-  list.innerHTML=r.map(card).join('');
+  const r=live.filter(b=>!t||fold(b.video+' '+b.book+' '+b.author).includes(t));
+  const wide=desk.matches;
+  list.innerHTML=MUC.map(m=>{
+    const all=r.filter(b=>b.muc===m);const [ic,col]=C[m];
+    const show=wide||(t?all.length>0:m===muc);
+    const cut=wide&&!t&&!open.has(m)&&all.length>TOP;
+    const more=wide&&!t&&all.length>TOP?`<button type="button" class="more" data-more="${esc(m)}" aria-expanded="${!cut}">${cut?'Xem thêm '+(all.length-TOP)+' cuốn ▾':'Thu gọn ▴'}</button>`:'';
+    return `<section class="col" aria-label="${esc(m)}"${show?'':' hidden'}><h2 class="colh" style="background:${col}"><i aria-hidden="true">${ic}</i>${esc(m)} <small>${all.length} cuốn</small></h2><div class="items">${(cut?all.slice(0,TOP):all).map(card).join('')}</div>${more}</section>`;
+  }).join('');
+  list.classList.toggle('searching',!!t);
   empty.hidden=r.length>0;
-  count.textContent=r.length?r.length+' cuốn sách':'';
-  const h=decodeURIComponent(location.hash.slice(1));const el=h&&document.getElementById(h);if(el)el.classList.add('hl');
+  count.textContent=t&&r.length?'Tìm thấy '+r.length+' cuốn sách':'';
+  for(const x of cats.children)x.setAttribute('aria-pressed',!t&&x.dataset.m===muc);
+  const el=target();if(el)el.classList.add('hl');
 }
-cats.innerHTML=MUC.map(m=>{const [ic,col]=m==='Tất cả'?['🌈','#fff1c9']:C[m];return `<button type="button" data-m="${esc(m)}" style="background:${col}" aria-pressed="${m===muc}"><i aria-hidden="true">${ic}</i>${esc(m)}</button>`}).join('');
-cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;muc=b.dataset.m;for(const x of cats.children)x.setAttribute('aria-pressed',x===b);draw()});
+function target(){const h=decodeURIComponent(location.hash.slice(1));return h&&document.getElementById(h)}
+/* link #ten-sach: mo dung nhom/cot chua cuon do */
+function reveal(){const h=decodeURIComponent(location.hash.slice(1));const b=live.find(x=>x.slug===h);if(b){muc=b.muc;open.add(b.muc)}}
+const desk=matchMedia('(min-width:1000px)');
+cats.innerHTML=MUC.map(m=>{const [ic,col]=C[m];return `<button type="button" data-m="${esc(m)}" style="background:${col}" aria-pressed="${m===muc}"><i aria-hidden="true">${ic}</i>${esc(m)}</button>`}).join('');
+cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;muc=b.dataset.m;q.value='';draw()});
+list.addEventListener('click',e=>{const b=e.target.closest('button[data-more]');if(!b)return;const m=b.dataset.more;open.has(m)?open.delete(m):open.add(m);draw();const n=list.querySelector('[data-more="'+CSS.escape(m)+'"]');if(n)n.focus({preventScroll:true})});
 q.addEventListener('input',draw);
+desk.addEventListener('change',draw);
 
 const pm=$('pm'),pf=$('pf');let lastF=null;
 function openP(id,t,a){lastF=a;$('ptt').textContent=t;$('pyt').href='https://www.youtube.com/shorts/'+encodeURIComponent(id);
@@ -288,9 +344,9 @@ list.addEventListener('click',e=>{const a=e.target.closest('a[data-yt]');if(!a||
 $('px').addEventListener('click',closeP);
 pm.addEventListener('click',e=>{if(e.target===pm)closeP()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pm.hidden)closeP()});
-window.addEventListener('hashchange',draw);
-draw();
-const h=decodeURIComponent(location.hash.slice(1));const el=h&&document.getElementById(h);if(el)el.scrollIntoView();
+window.addEventListener('hashchange',()=>{reveal();draw();const el=target();if(el)el.scrollIntoView()});
+reveal();draw();
+{const el=target();if(el)el.scrollIntoView();}
 }
 </script>
 </body>
